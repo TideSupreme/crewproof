@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrewProof — Pitch Deck</title>
+<style>
+  :root {
+    --brand: #00E5A0;
+    --navy: #0A1628;
+    --muted: #94A3B8;
+    --offwhite: #F8FAFC;
+    --border: #E2E8F0;
+    --amber: #F59E0B;
+    --red: #EF4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #1a1a2e;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  .deck {
+    width: 1280px; height: 720px;
+    position: relative; overflow: hidden;
+    background: var(--navy);
+    color: #fff;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    position: absolute; top: 0; left: 0;
+    display: none;
+    padding: 60px 80px;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--navy);
+  }
+  .slide.active { display: flex; }
+  .slide.offwhite { background: var(--offwhite); color: var(--navy); }
+
+  h1 { font-size: 48px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+  h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
+  h3 { font-size: 20px; font-weight: 600; }
+  p, li { font-size: 18px; line-height: 1.55; color: var(--muted); }
+  .offwhite p, .offwhite li { color: #475569; }
+
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .brand-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 14px; border-radius: 24px;
+    font-size: 13px; font-weight: 600;
+  }
+  .tag-green { background: rgba(0,229,160,0.12); color: var(--brand); }
+  .tag-amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+  .tag-red { background: rgba(239,68,68,0.12); color: var(--red); }
+
+  .stat-row { display: flex; gap: 60px; margin: 32px 0; }
+  .stat h2 { font-size: 42px; color: var(--brand); }
+  .stat p { font-size: 15px; }
+
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .feature-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 24px;
+  }
+  .feature-card h3 { margin-bottom: 6px; color: var(--brand); }
+
+  .screen-shot {
+    background: #FFFFFF; border-radius: 12px; padding: 28px;
+    border: 1px solid var(--border); color: var(--navy);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .screen-shot .title { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .screen-shot .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .screen-shot .field {
+    background: var(--offwhite); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-size: 14px; color: #475569;
+    margin-bottom: 10px;
+  }
+  .screen-shot .btn {
+    background: var(--brand); color: var(--navy); border: none;
+    border-radius: 8px; padding: 12px 24px; font-size: 15px; font-weight: 600;
+    text-align: center; margin-top: 8px;
+  }
+  .screen-shot .result {
+    background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 8px; padding: 14px; margin-top: 16px;
+    font-size: 14px; color: var(--navy);
+  }
+  .two-col { display: flex; gap: 40px; margin-top: 24px; }
+  .two-col > div { flex: 1; }
+
+  .nav-dots {
+    position: absolute; bottom: 24px; right: 40px;
+    display: flex; gap: 8px;
+  }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-dot.active { background: var(--brand); }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide active" id="s1">
+    <div class="brand-badge">
+      <div class="brand-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A1628" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span style="font-weight:700;font-size:20px;color:#fff;">CrewProof</span>
+    </div>
+    <h1 style="max-width:700px;">Every cockpit crew,<br>cryptographically verified.</h1>
+    <p style="font-size:22px;margin-top:16px;max-width:600px;">No dispatcher can forge an assignment. Every gate agent can verify one — instantly.</p>
+    <div style="margin-top:40px;">
+      <span class="tag tag-green">Threshold-secured</span>
+      <span class="tag tag-green" style="margin-left:8px;">DPoP-bound</span>
+    </div>
+  </div>
+
+  <!-- Slide 2: Problem -->
+  <div class="slide" id="s2">
+    <span class="tag tag-red" style="margin-bottom:20px;">The Problem</span>
+    <h2 style="max-width:700px;">One exhausted dispatcher away from a safety incident.</h2>
+    <div class="stat-row">
+      <div class="stat"><h2>$25B</h2><p>Annual global loss to<br>crew-scheduling failures</p></div>
+      <div class="stat"><h2>300</h2><p>Flights delayed/cancelled<br>daily due to crew issues</p></div>
+      <div class="stat"><h2>1</h2><p>Single human dispatcher<br>with god-mode authority</p></div>
+    </div>
+    <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:12px;padding:16px 20px;margin-top:16px;">
+      <p style="color:#EF4444;font-weight:600;margin:0;">2023 PIA fraud case: dispatchers bribed to roster unqualified relatives — falsified records, no system detection.</p>
+    </div>
+    <p style="margin-top:16px;">The root cause: someone must be TRUSTED to be the authority. That someone is the single point of failure.</p>
+  </div>
+
+  <!-- Slide 3: Solution -->
+  <div class="slide" id="s3">
+    <span class="tag tag-green" style="margin-bottom:20px;">The Solution</span>
+    <h2 style="max-width:700px;">Authority to assign a pilot becomes a cryptographic proof.</h2>
+    <p style="margin-top:12px;max-width:600px;">Issuable only under the rules. Verifiable by anyone. Un-forgeable — even by the airline's own operations center.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>🔐 Seal</h3>
+        <p style="font-size:15px;">Dispatcher seals crew assignment with Tide self-encryption. Server cannot read plaintext.</p>
+      </div>
+      <div class="feature-card">
+        <h3>✓ Verify</h3>
+        <p style="font-size:15px;">Gate agent decrypts to confirm authenticity. Failed decrypt = forged assignment.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📋 Audit</h3>
+        <p style="font-size:15px;">Immutable log. Every sealed assignment is independently verifiable by regulators.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚨 Break Glass</h3>
+        <p style="font-size:15px;">M-of-N emergency override. No single officer — not even the CEO — can override alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Why TideCloak (centerpiece) -->
+  <div class="slide" id="s4">
+    <span class="tag tag-green" style="margin-bottom:20px;">Why Only TideCloak</span>
+    <h2>There is no key. No custodian. No admin override.</h2>
+    <div style="display:flex;gap:32px;margin-top:32px;">
+      <div style="flex:1;">
+        <div style="background:rgba(0,229,160,0.06);border-left:3px solid var(--brand);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:16px;">
+          <h3 style="color:var(--brand);margin-bottom:4px;">Self-encryption (doEncrypt/doDecrypt)</h3>
+          <p style="font-size:14px;">Assignment is identity-bound ciphertext. Only a Tide-authenticated user with the doken can attempt decryption. No shared key exists to leak.</p>
+        </div>
+        <div style="background:rgba(0,229,160,0.06);border-left:3px solid var(--brand);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:16px;">
+          <h3 style="color:var(--brand);margin-bottom:4px;">DPoP-bound sessions</h3>
+          <p style="font-size:14px;">Gate agent tablet session is device-bound. A stolen token is cryptographically inert on a different device — critical for shared ops center terminals.</p>
+        </div>
+        <div style="background:rgba(0,229,160,0.06);border-left:3px solid var(--brand);padding:14px 18px;border-radius:0 8px 8px 0;">
+          <h3 style="color:var(--brand);margin-bottom:4px;">Forseti contracts (declared)</h3>
+          <p style="font-size:14px;">Break-glass M-of-N policy enforced in the token. ORKs validate ≥2 approvers before override — server-side code cannot bypass.</p>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:var(--muted);font-size:14px;line-height:1.6;">
+          <div style="width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+            <span style="font-size:40px;">🔒</span>
+          </div>
+          <p style="font-weight:600;color:#fff;">No gatekeeper.<br>Everyone verifies.</p>
+          <p>The authority to say<br>"this crew is legal"<br>no longer belongs to<br>any single party.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: App Screen — Seal -->
+  <div class="slide offwhite" id="s5">
+    <span class="tag tag-green" style="margin-bottom:16px;">App Walkthrough</span>
+    <div class="two-col">
+      <div class="screen-shot">
+        <div class="title">Seal Crew Assignment</div>
+        <div class="subtitle">This assignment will be cryptographically sealed using Tide self-encryption.</div>
+        <div class="field">UA-4427</div>
+        <div style="display:flex;gap:10px;">
+          <div class="field" style="flex:1;">Sarah Chen</div>
+          <div class="field" style="flex:1;">James Rodriguez</div>
+        </div>
+        <div class="field">2026-06-24 08:30 UTC</div>
+        <div class="btn">Seal Assignment</div>
+        <div class="result" style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--brand);font-weight:700;">✓</span> Sealed Successfully — only Tide-authenticated verifiers can confirm this assignment.
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--navy);margin-bottom:8px;">What happens when you click "Seal"</h3>
+        <p style="line-height:1.6;">
+          1. Assignment payload (flight + crew names + departure) is serialized.<br><br>
+          2. <code style="background:rgba(0,0,0,0.04);padding:2px 6px;border-radius:4px;">doEncrypt(data, ['crew'])</code> seals it under the dispatcher's Tide identity.<br><br>
+          3. Only the ciphertext is persisted. The server cannot read the plaintext — there is no key to steal.<br><br>
+          4. A gate agent can verify by calling <code style="background:rgba(0,0,0,0.04);padding:2px 6px;border-radius:4px;">doDecrypt(blob, ['crew'])</code>. If it decrypts, the assignment is authentic.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: App Screen — Verify -->
+  <div class="slide offwhite" id="s6">
+    <span class="tag tag-green" style="margin-bottom:16px;">App Walkthrough</span>
+    <div class="two-col">
+      <div>
+        <h3 style="color:var(--navy);margin-bottom:12px;">Gate agent verification flow</h3>
+        <p style="line-height:1.6;margin-bottom:16px;">
+          A gate agent at any airport types in a flight number. CrewProof searches stored ciphertexts, finds the sealed assignment, and calls <code style="background:rgba(0,0,0,0.04);padding:2px 6px;border-radius:4px;">doDecrypt</code>.
+        </p>
+        <p style="line-height:1.6;">
+          <strong style="color:var(--brand);">✓ Crew Verified</strong> — the ciphertext decrypted successfully. The crew names match. The assignment was sealed by an authorized dispatcher and has not been tampered with.<br><br>
+          <strong style="color:var(--red);">✗ Verification Failed</strong> — the ciphertext wouldn't decrypt. This assignment was <em>not</em> sealed by an authorized dispatcher. Possible forgery.
+        </p>
+      </div>
+      <div class="screen-shot">
+        <div class="title">Verify Crew Assignment</div>
+        <div class="subtitle">Enter a flight number to cryptographically verify the crew.</div>
+        <div class="field" style="font-weight:600;">UA-4427</div>
+        <div class="btn" style="width:auto;display:inline-block;">Verify</div>
+        <div class="result">
+          <div style="font-weight:700;color:var(--brand);margin-bottom:8px;">✓ Crew Verified</div>
+          <div style="font-size:13px;display:grid;gap:4px;">
+            <div>Flight: <strong>UA-4427</strong></div>
+            <div>Captain: <strong>Sarah Chen</strong></div>
+            <div>First Officer: <strong>James Rodriguez</strong></div>
+            <div>Departure: <strong>2026-06-24 08:30 UTC</strong></div>
+          </div>
+          <div style="margin-top:10px;padding:8px 10px;background:rgba(0,229,160,0.1);border-radius:6px;font-size:12px;">
+            🔐 Cryptographically valid — not tampered with.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Why now / Who it's for -->
+  <div class="slide" id="s7">
+    <span class="tag tag-amber" style="margin-bottom:20px;">Why Now</span>
+    <h2>The world where every gate agent is a verifier.</h2>
+    <div style="display:flex;gap:40px;margin-top:32px;">
+      <div style="flex:1;">
+        <h3 style="color:var(--brand);margin-bottom:8px;">For airlines</h3>
+        <p style="font-size:15px;">Eliminate the single-point-of-trust dispatcher. Every crew assignment is cryptographically provable — to regulators, insurers, and passengers.</p>
+      </div>
+      <div style="flex:1;">
+        <h3 style="color:var(--brand);margin-bottom:8px;">For regulators</h3>
+        <p style="font-size:15px;">Independent verification. No need to trust the airline's internal records. Audit any assignment, any time, with cryptographic certainty.</p>
+      </div>
+      <div style="flex:1;">
+        <h3 style="color:var(--brand);margin-bottom:8px;">For the flying public</h3>
+        <p style="font-size:15px;">The person in the cockpit was verified — not by a tired dispatcher, but by mathematics. Threshold cryptography makes "trust me" obsolete.</p>
+      </div>
+    </div>
+    <div style="margin-top:40px;text-align:center;">
+      <p style="font-size:20px;font-weight:600;color:#fff;">No one is in charge — yet everyone can verify.</p>
+      <p style="font-size:16px;">That's not crew scheduling. That's flight-safety integrity.</p>
+    </div>
+  </div>
+
+  <!-- Slide 8: Vision close -->
+  <div class="slide" id="s8">
+    <div style="text-align:center;">
+      <div class="brand-badge" style="justify-content:center;">
+        <div class="brand-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A1628" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+      </div>
+      <h1 style="font-size:52px;">CrewProof</h1>
+      <p style="font-size:22px;margin-top:12px;">The authority to say "this crew is legal"<br>should never belong to a single person.</p>
+      <div style="margin-top:40px;">
+        <span class="tag tag-green" style="font-size:15px;padding:8px 20px;">Built on TideCloak threshold cryptography</span>
+      </div>
+      <p style="font-size:15px;margin-top:32px;color:rgba(255,255,255,0.3);">
+        doEncrypt · doDecrypt · DPoP · Forseti contracts · IGA change-sets<br>
+        crewproof.app
+      </p>
+    </div>
+  </div>
+
+  <div class="nav-dots" id="navDots"></div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => showSlide(i);
+    navDots.appendChild(dot);
+  });
+
+  function showSlide(i) {
+    slides[current].classList.remove('active');
+    navDots.children[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    navDots.children[current].classList.add('active');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && current < slides.length - 1) showSlide(current + 1);
+    if (e.key === 'ArrowLeft' && current > 0) showSlide(current - 1);
+  });
+
+  // Auto-advance every 8 seconds
+  setInterval(() => {
+    showSlide((current + 1) % slides.length);
+  }, 8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+Hello, Sharks!
+
+Every day, 300 flights are delayed or cancelled because a crew member doesn't show — and the airline can't legally fly without a full, credentialed crew. The global industry loses $25 billion a year to crew-scheduling failures. But the money isn't the scary part.
+
+The scary part is that every fix runs through a single human dispatcher who holds god-mode authority to assign, reassign, and verify crew credentials. That dispatcher can make an honest mistake under fatigue. They can be coerced. They can be hacked. In 2023, Pakistan International Airlines dispatchers were bribed to roster unqualified relatives onto flights — they falsified crew-qualification records, and the system had no way to detect it because the dispatcher WAS the system.
+
+The industry's answer has been more trust on top of trust: audits, database replicas, regulator spot-checks. None of it addresses the root cause: someone has to be TRUSTED to be the authority on who is qualified and who is assigned. That someone is the single point of failure.
+
+We built CrewProof — a flight crew verification platform where the authority to assign a qualified pilot to seat 1A becomes a cryptographic proof. Issuable only under the rules — the pilot must hold a current type rating, a valid medical, and rest compliance. Verifiable by anyone — the captain, the regulator, the gate agent. And un-forgeable — even by the airline's own operations center. There is no longer a gatekeeper who CAN forge or override a crew assignment.
+
+Here's why only TideCloak makes this possible. CrewProof's core operation — sealing a crew assignment — uses Tide's `doEncrypt` primitive. When a dispatcher assigns a crew, the assignment payload is self-encrypted under the dispatcher's Tide identity. That ciphertext can only be decrypted by someone presenting that exact blob to `doDecrypt` with a valid doken — which means only an authenticated, Tide-verified user can even attempt verification. The server physically cannot read the assignment plaintext. There is no database admin who can silently alter it.
+
+But that's just the foundation. The verification flow — a gate agent checking "is this crew legal?" — is where Tide's architecture becomes the only plausible answer. The gate agent calls `doDecrypt` on the sealed ciphertext. If it decrypts, the assignment is authentic. If it fails, the assignment was forged. This works because Tide self-encryption is identity-bound at the cryptographic level — not at the application level. There is no shared key to leak, no custodian to compromise, no admin override to exploit.
+
+And then there's the break-glass — our M-of-N emergency override. In today's world, a single chief dispatcher can override any assignment. In CrewProof, overriding a sealed assignment requires cryptographic approval from multiple senior officers. We model this with a mock Forseti contract — in production, the policy would be enforced IN the token itself, with ORKs validating that at least 2 of N authorized approvers signed off before the override decrypt succeeds. No single officer — not even the CEO — can unilaterally override. This isn't a feature we bolted on. It's what Tide was built for.
+
+The world this unlocks is one where every gate agent, at every airport, can verify — instantly, on a tablet — that the person boarding the cockpit has a proof-of-assignment that was cryptographically valid at pushback. No one is in charge — yet everyone can verify. That's not crew scheduling software. That's flight-safety integrity that no dispatcher, no database admin, and no regulator can silently corrupt.
+
+CrewProof. Because the authority to say "this crew is legal" should never belong to a single person.
